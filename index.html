@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>&lt;3 — Only For Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090507;
+      --bg-velvet: #14080d;
+      --bg-card: rgba(28, 12, 19, 0.72);
+      --border-soft: rgba(232, 180, 162, 0.16);
+      --border-glow: rgba(232, 180, 162, 0.38);
+      --crimson: #8f1d3b;
+      --crimson-bright: #c42b52;
+      --rose-gold: #e8b4a2;
+      --champagne: #f7dfd4;
+      --text-main: #f6ece9;
+      --text-muted: #bba3ab;
+      --mood-glow: rgba(143, 29, 59, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--mood-glow), transparent 48%),
+        radial-gradient(circle at 84% 78%, rgba(232, 180, 162, 0.11), transparent 45%),
+        linear-gradient(180deg, #090507 0%, #12070c 50%, #090507 100%);
+      transition: background-image 1.2s ease;
+    }
+
+    /* Ambient Candlelight Dust */
+    .embers {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ember {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 223, 212, 0.9), rgba(232, 180, 162, 0));
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+      18% { opacity: 0.55; }
+      82% { opacity: 0.35; }
+      100% { transform: translateY(-108vh) translateX(26px) scale(1.1); opacity: 0; }
+    }
+
+    /* Floating Hearts Burst Layer */
+    #hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .burst-heart {
+      position: fixed;
+      color: var(--rose-gold);
+      font-size: 18px;
+      pointer-events: none;
+      user-select: none;
+      animation: heartFloat 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      text-shadow: 0 0 12px rgba(232, 180, 162, 0.65);
+    }
+
+    @keyframes heartFloat {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Lock Screen */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(143, 29, 59, 0.32), transparent 55%),
+        rgba(9, 5, 7, 0.96);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 410px;
+      text-align: center;
+      padding: 44px 30px 38px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(33, 13, 22, 0.88), rgba(16, 7, 11, 0.94));
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(247, 223, 212, 0.14);
+    }
+
+    .wax-seal-emblem {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--champagne);
+      background: radial-gradient(circle at 32% 28%, #c42b52, #7a1430 68%, #4d0a1c 100%);
+      box-shadow:
+        0 0 0 5px rgba(143, 29, 59, 0.25),
+        0 10px 32px rgba(196, 43, 82, 0.45),
+        inset 0 2px 5px rgba(255, 220, 210, 0.35);
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 5px rgba(143, 29, 59, 0.25), 0 10px 32px rgba(196, 43, 82, 0.42); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 11px rgba(196, 43, 82, 0.14), 0 14px 40px rgba(196, 43, 82, 0.62); }
+    }
+
+    .lock-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 10px;
+    }
+
+    .lock-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--champagne);
+      margin-bottom: 12px;
+    }
+
+    .lock-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .pass-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: rgba(10, 4, 7, 0.72);
+      color: var(--champagne);
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 0.12em;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .pass-input:focus {
+      border-color: var(--rose-gold);
+      box-shadow: 0 0 0 3px rgba(232, 180, 162, 0.14);
+    }
+
+    .pass-input.shake {
+      animation: shake 0.36s ease;
+      border-color: #ff5b7e;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .btn-primary {
+      padding: 14px 22px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: var(--champagne);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(143, 29, 59, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(196, 43, 82, 0.55);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .lock-hint {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .lock-error {
+      min-height: 18px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #ff8aa4;
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 90px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--crimson-bright);
+      box-shadow: 0 0 12px var(--crimson-bright);
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--champagne);
+      letter-spacing: 0.04em;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      color: var(--rose-gold);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(232, 180, 162, 0.1);
+      border-color: var(--border-glow);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 12px 0 36px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(143, 29, 59, 0.18);
+      color: var(--rose-gold);
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 7vw, 64px);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--champagne);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose-gold);
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+
+    /* Wax-Sealed Apology Letter */
+    .letter-section {
+      margin: 10px 0 46px;
+    }
+
+    .envelope-closed {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 26px;
+      border-radius: 26px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(38, 13, 23, 0.85), rgba(19, 8, 13, 0.9));
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .envelope-closed:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 26px 70px rgba(143, 29, 59, 0.35);
+    }
+
+    .envelope-closed .wax-seal-emblem {
+      width: 68px;
+      height: 68px;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .envelope-closed h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    .envelope-closed p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .letter-open {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 34px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(35, 13, 22, 0.9), rgba(16, 7, 11, 0.94));
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(247, 223, 212, 0.14);
+      animation: fadeUp 0.65s ease;
+    }
+
+    .letter-open.visible {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .letter-salutation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-style: italic;
+      color: var(--rose-gold);
+    }
+
+    .letter-badge {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .letter-body p {
+      font-size: 15.5px;
+      color: #eedee3;
+      margin-bottom: 18px;
+      line-height: 1.82;
+    }
+
+    .letter-body p strong {
+      color: var(--champagne);
+      font-weight: 600;
+    }
+
+    .letter-signoff {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-style: italic;
+      color: var(--rose-gold);
+      margin-top: 10px;
+      margin-bottom: 26px;
+    }
+
+    .letter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .btn-mad {
+      flex: 1 1 220px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border-glow);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--champagne);
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-mad:hover {
+      background: rgba(232, 180, 162, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .btn-forgive {
+      flex: 1 1 220px;
+    }
+
+    .response-note {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(143, 29, 59, 0.22);
+      border: 1px solid rgba(232, 180, 162, 0.25);
+      color: var(--champagne);
+      font-size: 14px;
+      display: none;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .response-note.visible {
+      display: block;
+      animation: fadeUp 0.4s ease;
+    }
+
+    /* Section Headings */
+    .section-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-head span {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+    }
+
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 5vw, 40px);
+      font-weight: 600;
+      color: var(--champagne);
+      margin-top: 4px;
+    }
+
+    .section-head p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Four Promises 3D Flip Cards */
+    .promises-section {
+      margin: 54px 0;
+    }
+
+    .promises-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .flip-card {
+      perspective: 1100px;
+      height: 220px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 24px;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 1px solid var(--border-soft);
+    }
+
+    .flip-front {
+      background: linear-gradient(155deg, rgba(32, 12, 21, 0.84), rgba(17, 8, 12, 0.92));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    .flip-front:hover {
+      border-color: var(--border-glow);
+    }
+
+    .flip-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      color: var(--rose-gold);
+      margin-bottom: 10px;
+    }
+
+    .flip-front h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--champagne);
+      margin-bottom: 10px;
+    }
+
+    .flip-tap {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, rgba(112, 22, 48, 0.48), rgba(24, 10, 16, 0.96));
+      border-color: var(--border-glow);
+      box-shadow: 0 18px 44px rgba(143, 29, 59, 0.3);
+    }
+
+    .flip-back p {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--champagne);
+    }
+
+    /* Vinyl Player Showcase */
+    .player-section {
+      margin: 56px 0 42px;
+    }
+
+    .player-card {
+      border-radius: 28px;
+      padding: 34px 30px;
+      background: linear-gradient(160deg, rgba(30, 12, 20, 0.86), rgba(14, 6, 10, 0.94));
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.62);
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .turntable {
+      position: relative;
+      width: 250px;
+      height: 250px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-glow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--mood-glow), transparent 68%);
+      filter: blur(18px);
+      opacity: 0.8;
+      transition: background 0.8s ease;
+    }
+
+    .vinyl-disc {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #0e0a0c 0 29%, transparent 30%),
+        repeating-radial-gradient(circle at center, #141012 0px, #141012 2px, #1d1619 3px, #110d0f 4px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 9s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.playing {
+      animation-play-state: running;
+    }
+
+    .vinyl-disc::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 40deg, transparent 0deg, rgba(255, 232, 224, 0.14) 35deg, transparent 70deg, transparent 180deg, rgba(255, 232, 224, 0.1) 215deg, transparent 250deg);
+      pointer-events: none;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-label {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--crimson-bright), #6b112a 75%);
+      border: 2px solid rgba(247, 223, 212, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--champagne);
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .vinyl-label span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .vinyl-label small {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+
+    .vinyl-spindle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #0d0709;
+      border: 2px solid var(--rose-gold);
+      z-index: 3;
+    }
+
+    /* Animated Tonearm */
+    .tonearm-pivot {
+      position: absolute;
+      top: 10px;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f4d5c6, #8f6b5f 70%, #3d2824);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+      z-index: 5;
+    }
+
+    .tonearm {
+      position: absolute;
+      top: 16px;
+      left: 15px;
+      width: 5px;
+      height: 142px;
+      background: linear-gradient(180deg, #e8b4a2, #9b7467);
+      border-radius: 4px;
+      transform-origin: top center;
+      transform: rotate(-16deg);
+      transition: transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1);
+      box-shadow: -3px 6px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .tonearm::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: -6px;
+      width: 17px;
+      height: 24px;
+      border-radius: 4px;
+      background: #231218;
+      border: 1.5px solid var(--rose-gold);
+      transform: rotate(18deg);
+    }
+
+    .turntable.playing .tonearm {
+      transform: rotate(16deg);
+    }
+
+    .player-meta {
+      min-width: 0;
+    }
+
+    .now-playing-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .track-counter {
+      font-size: 11.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+    }
+
+    .fav-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.22s ease;
+    }
+
+    .fav-btn.active {
+      background: rgba(196, 43, 82, 0.24);
+      border-color: var(--crimson-bright);
+      color: var(--champagne);
+    }
+
+    .current-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 4.5vw, 42px);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    .current-artist {
+      font-size: 15px;
+      color: var(--rose-gold);
+      margin-bottom: 16px;
+    }
+
+    .dedication-box {
+      padding: 15px 18px;
+      border-left: 2px solid var(--crimson-bright);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 14px 14px 0;
+      font-size: 14.5px;
+      font-style: italic;
+      color: #ebd9df;
+      margin-bottom: 22px;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .ctrl-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--champagne);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--rose-gold);
+      background: rgba(232, 180, 162, 0.12);
+    }
+
+    .ctrl-play {
+      width: 54px;
+      height: 54px;
+      border: none;
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      box-shadow: 0 8px 24px rgba(196, 43, 82, 0.45);
+      font-size: 18px;
+    }
+
+    .ambience-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+    }
+
+    .ambience-btn.active {
+      border-color: var(--rose-gold);
+      background: rgba(232, 180, 162, 0.14);
+      color: var(--champagne);
+    }
+
+    .stream-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stream-btn {
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .stream-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .stream-spotify {
+      background: rgba(29, 185, 84, 0.14);
+      border: 1px solid rgba(29, 185, 84, 0.35);
+      color: #8af0ae;
+    }
+
+    .stream-youtube {
+      background: rgba(255, 78, 98, 0.14);
+      border: 1px solid rgba(255, 78, 98, 0.35);
+      color: #ff9ca8;
+    }
+
+    /* Playlist Tracklist */
+    .playlist-section {
+      margin-top: 44px;
+    }
+
+    .filter-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-glow);
+      color: var(--champagne);
+    }
+
+    .pill.active {
+      background: linear-gradient(135deg, rgba(196, 43, 82, 0.32), rgba(143, 29, 59, 0.28));
+      border-color: var(--rose-gold);
+      color: var(--champagne);
+    }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .track-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .track-row:hover {
+      transform: translateX(4px);
+      border-color: var(--border-glow);
+      background: rgba(42, 16, 27, 0.82);
+    }
+
+    .track-row.active {
+      border-color: var(--rose-gold);
+      background: linear-gradient(135deg, rgba(143, 29, 59, 0.28), rgba(28, 12, 19, 0.92));
+      box-shadow: 0 10px 28px rgba(143, 29, 59, 0.22);
+    }
+
+    .track-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--rose-gold);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .track-info {
+      min-width: 0;
+    }
+
+    .track-name {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--champagne);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .track-artist {
+      font-size: 13px;
+      color: var(--rose-gold);
+      opacity: 0.9;
+    }
+
+    .track-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .track-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mood-tag {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+    }
+
+    .row-heart {
+      font-size: 15px;
+      color: var(--crimson-bright);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .row-heart.show {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 70px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    footer p strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--rose-gold);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .player-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 28px 20px;
+        gap: 26px;
+      }
+
+      .now-playing-row,
+      .player-controls,
+      .stream-links {
+        justify-content: center;
+      }
+
+      .dedication-box {
+        border-left: none;
+        border-top: 2px solid var(--crimson-bright);
+        border-radius: 14px;
+      }
+
+      .promises-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .letter-open {
+        padding: 28px 22px;
+      }
+
+      .mood-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="embers" id="embers"></div>
+  <div id="hearts-layer"></div>
+
+  <!-- Lock Screen -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <div class="wax-seal-emblem">&lt;3</div>
+      <div class="lock-eyebrow">Private Sanctuary</div>
+      <h1 class="lock-title">Locked for Only Us</h1>
+      <p class="lock-subtitle">Nobody else gets to open this. It belongs strictly to you and me.</p>
+      <form class="pass-form" id="pass-form">
+        <input
+          type="text"
+          id="pass-input"
+          class="pass-input"
+          placeholder="Enter passcode..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <button type="submit" class="btn-primary">Unlock Our Sanctuary</button>
+      </form>
+      <div class="lock-error" id="lock-error"></div>
+      <div class="lock-hint">Hint: the name of the playlist you made me (&lt;3)</div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div class="brand-name">&lt;3</div>
+      </div>
+      <button class="btn-ghost" id="relock-btn" title="Lock page again">
+        <span>&#128274;</span> Lock
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-tag">19 Songs • Built Just For You</div>
+      <h1>Every Song You Gave Me, <em>Kept Safe</em></h1>
+      <p>You trusted me with something personal, and I hate that I made you feel like it wasn't protected. So I gave your playlist a quiet home that belongs only to us.</p>
+    </section>
+
+    <!-- Wax-Sealed Apology Letter -->
+    <section class="letter-section">
+      <div class="envelope-closed" id="envelope-closed">
+        <div class="wax-seal-emblem">&lt;3</div>
+        <h2>I Wrote This For You</h2>
+        <p>Tap the wax seal to open my letter</p>
+      </div>
+
+      <div class="letter-open" id="letter-open">
+        <div class="letter-header">
+          <div class="letter-salutation">To my favorite person,</div>
+          <div class="letter-badge">No Excuses • Just Truth</div>
+        </div>
+        <div class="letter-body">
+          <p>I am genuinely, deeply sorry. Making a playlist for someone isn't a small thing—you handpicked every single one of these nineteen songs for me, and letting someone else open it made something intimate feel exposed. You had every single right to be upset.</p>
+          <p>I'm not going to brush it off or pretend it wasn't a big deal, because <strong>to me, it is a big deal</strong>. Your playlist isn't just background noise to me. It's the late-night songs I replay when I miss you, the lyrics that remind me how lucky I am, and one of my favorite things anyone has ever made for me.</p>
+          <p>I messed up by not being careful enough with something that mattered to you. From now on, what you give me stays strictly between us—protected, private, and valued the way you deserve. I built this little corner of the internet so every single track you chose has a locked sanctuary where nobody else can ever peek in.</p>
+        </div>
+        <div class="letter-signoff">Always yours, completely sorry &lt;3</div>
+
+        <div class="letter-actions">
+          <button class="btn-mad" id="btn-mad">I'm still a little mad, play the songs</button>
+          <button class="btn-primary btn-forgive" id="btn-forgive">Okay, come here &lt;3</button>
+        </div>
+        <div class="response-note" id="response-note"></div>
+      </div>
+    </section>
+
+    <!-- Four Promises Flip Cards -->
+    <section class="promises-section">
+      <div class="section-head">
+        <span>Tap Each Card To Flip</span>
+        <h2>Four Things I Need You To Know</h2>
+      </div>
+      <div class="promises-grid">
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-num">01</div>
+              <h3>Why I'm Truly Sorry</h3>
+              <div class="flip-tap">Tap to read</div>
+            </div>
+            <div class="flip-back">
+              <p>Because you put real heart into this playlist, and I should have guarded it better. I never want you to feel exposed or regret sharing something sweet with me.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-num">02</div>
+              <h3>What Your Playlist Means</h3>
+              <div class="flip-tap">Tap to read</div>
+            </div>
+            <div class="flip-back">
+              <p>Every track feels like a little note from you. From "taking over me" to "Tek It," listening to it is my favorite way to feel close to you when we're apart.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-num">03</div>
+              <h3>My Promise From Now On</h3>
+              <div class="flip-tap">Tap to read</div>
+            </div>
+            <div class="flip-back">
+              <p>What's ours stays ours. No careless phone moments, no public links, no letting friends anywhere near the personal things you trust me with.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-num">04</div>
+              <h3>What I Adore About You</h3>
+              <div class="flip-tap">Tap to read</div>
+            </div>
+            <div class="flip-back">
+              <p>Your music taste, the quiet thoughtfulness you put into little gestures, and the fact that even when you're mad at me, you're still the only person I want to make smile.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Candlelit Vinyl Player -->
+    <section class="player-section" id="player-section">
+      <div class="section-head">
+        <span>Now Spinning</span>
+        <h2>Our Candlelit Turntable</h2>
+      </div>
+      <div class="player-card">
+        <div class="turntable" id="turntable">
+          <div class="vinyl-glow" id="vinyl-glow"></div>
+          <div class="vinyl-disc" id="vinyl-disc">
+            <div class="vinyl-label">
+              <span id="vinyl-num">01</span>
+              <small>&lt;3</small>
+            </div>
+            <div class="vinyl-spindle"></div>
+          </div>
+          <div class="tonearm-pivot">
+            <div class="tonearm"></div>
+          </div>
+        </div>
+
+        <div class="player-meta">
+          <div class="now-playing-row">
+            <div class="track-counter" id="track-counter">TRACK 01 OF 19</div>
+            <button class="fav-btn" id="fav-btn">
+              <span id="fav-icon">&#9825;</span>
+              <span id="fav-text">Favorite this together</span>
+            </button>
+          </div>
+          <h3 class="current-title" id="current-title">taking over me</h3>
+          <div class="current-artist" id="current-artist">whatsaheart</div>
+          <div class="dedication-box" id="current-dedication">
+            "The very first track you picked, and somehow it already summed up what you do to my head."
+          </div>
+
+          <div class="player-controls">
+            <button class="ctrl-btn" id="prev-btn" aria-label="Previous">&#9198;</button>
+            <button class="ctrl-btn ctrl-play" id="play-btn" aria-label="Play or Pause">&#9654;</button>
+            <button class="ctrl-btn" id="next-btn" aria-label="Next">&#9197;</button>
+            <button class="ambience-btn" id="ambience-btn">
+              <span>&#10024;</span>
+              <span id="ambience-label">Candlelight Ambience: Off</span>
+            </button>
+          </div>
+
+          <div class="stream-links">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="stream-btn stream-spotify" id="spotify-link">
+              &#9679; Open in Spotify
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="stream-btn stream-youtube" id="youtube-link">
+              &#9654; Play on YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 19-Song Playlist -->
+    <section class="playlist-section">
+      <div class="section-head">
+        <span>Your Exact Tracklist</span>
+        <h2>All 19 Songs, In Your Order</h2>
+        <p>Tap any song to place it on the turntable</p>
+      </div>
+
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill active" data-filter="all">All 19</button>
+        <button class="pill" data-filter="obsessed">Obsessed</button>
+        <button class="pill" data-filter="late-night">Late Night</button>
+        <button class="pill" data-filter="devoted">Soft &amp; Devoted</button>
+      </div>
+
+      <div class="track-list" id="track-list"></div>
+    </section>
+
+    <footer>
+      <p><strong>&lt;3</strong> &nbsp;&bull;&nbsp; Private, locked, and strictly ours.</p>
+    </footer>
+  </div>
+
+  <script>
+    const PASSCODE = "<3";
+
+    const tracks = [
+      {
+        num: "01",
+        title: "taking over me",
+        artist: "whatsaheart",
+        mood: "obsessed",
+        moodLabel: "Obsessed",
+        glow: "rgba(184, 34, 72, 0.42)",
+        note: "Track one, and it already says everything—you've completely taken over my mind in the best way."
+      },
+      {
+        num: "02",
+        title: "in your dreams",
+        artist: "Anna Marx",
+        mood: "late-night",
+        moodLabel: "Late Night",
+        glow: "rgba(128, 38, 92, 0.40)",
+        note: "If I could pick anywhere to be at 2 AM, it's right here with you—no dreams needed."
+      },
+      {
+        num: "03",
+        title: "older",
+        artist: "Isabel LaRosa",
+        mood: "obsessed",
+        moodLabel: "Obsessed",
+        glow: "rgba(166, 26, 62, 0.44)",
+        note: "Dark, magnetic, and impossible to skip—kind of like the pull you have on me."
+      },
+      {
+        num: "04",
+        title: "Too Fast To Live, Too Young To Die - Smoking Gun",
+        artist: "Nessa Barrett, Cj Baran",
+        mood: "late-night",
+        moodLabel: "Late Night",
+        glow: "rgba(143, 29, 59, 0.42)",
+        note: "Proof that your music taste has zero misses. Feels like a midnight drive just the two of us."
+      },
+      {
+        num: "05",
+        title: "LOVE LOOKS PRETTY ON YOU",
+        artist: "Nessa Barrett",
+        mood: "devoted",
+        moodLabel: "Soft & Devoted",
+        glow: "rgba(204, 82, 108, 0.38)",
+        note: "Honestly, everything looks pretty on you—especially when you're smiling at me again."
+      },
+      {
+        num: "06",
+        title: "Too Fast To Live, Too Young To Die",
+        artist: "Nessa Barrett",
+        mood: "late-night",
+        moodLabel: "Late Night",
+        glow: "rgba(130, 24, 54, 0.44)",
+        note: "The original cut hits even harder—raw, cinematic, and meant to be played loud."
+      },
+      {
+        num: "07",
+        title: "don't know much about u",
+        artist: "Joey Luna",
+        mood: "devoted",
+        moodLabel: "Soft & Devoted",
+        glow: "rgba(176, 78, 98, 0.36)",
+        note: "I still want to learn every tiny detail about you, every favorite lyric, every quiet thought."
+      },
+      {
+        num: "08",
+        title: "Flawless",
+        artist: "The Neighbourhood",
+        mood: "devoted",
+        moodLabel: "Soft & Devoted",
+        glow: "rgba(150, 44, 72, 0.40)",
+        note: "You're already this to me—even when you're giving me the silent treatment."
+      },
+      {
+        num: "09",
+        title: "Honey Baby",
+        artist: "Henry Morris",
+        mood: "devoted",
+        moodLabel: "Soft & Devoted",
+        glow: "rgba(212, 118, 96, 0.36)",
+        note: "Warm, sweet, and effortless—the exact feeling of talking to you at the end of a long day."
+      },
+      {
+        num: "10",
+        title: "Looking Good Love - glitched",
+        artist: "Joey Luna",
+        mood: "late-night",
+        moodLabel: "Late Night",
+        glow: "rgba(136, 36, 86, 0.42)",
+        note: "Dreamy, hazy, and hypnotic—feels like the room slows down whenever this comes on."
+      },
+      {
+        num: "11",
+        title: "My Moon My Man",
+        artist: "FINNEAS",
+        mood: "devoted",
+        moodLabel: "Soft & Devoted",
+        glow: "rgba(194, 96, 92, 0.38)",
+        note: "You really put this on a playlist for me, and I swear I'm never going to take that lightly again."
+      },
+      {
+        num: "12",
+        title: "more than friends",
+        artist: "Isabel LaRosa",
+        mood: "obsessed",
+        moodLabel: "Obsessed",
+        glow: "rgba(178, 28, 66, 0.45)",
+        note: "So glad we never stayed just friends. You're my favorite chapter."
+      },
+      {
+        num: "13",
+        title: "Friends",
+        artist: "Chase Atlantic",
+        mood: "late-night",
+        moodLabel: "Late Night",
+        glow: "rgba(116, 26, 74, 0.44)",
+        note: "Classic late-night atmosphere—nobody else gets the vibe the way you do."
+      },
+      {
+        num: "14",
+        title: "Pretty Boy",
+        artist: "Isabel LaRosa",
+        mood: "obsessed",
+        moodLabel: "Obsessed",
+        glow: "rgba(186, 38, 76, 0.42)",
+        note: "Okay, I'm keeping this one close forever just because you thought of me when you added it."
+      },
+      {
+        num: "15",
+        title: "Sad Girl",
+        artist: "Lana Del Rey",
+        mood: "late-night",
+        moodLabel: "Late Night",
+        glow: "rgba(148, 34, 62, 0.42)",
+        note: "Pure velvet and candlelight. Promise I'll never be the reason you feel like the title."
+      },
+      {
+        num: "16",
+        title: "Good Looking",
+        artist: "Suki Waterhouse",
+        mood: "devoted",
+        moodLabel: "Soft & Devoted",
+        glow: "rgba(188, 86, 108, 0.38)",
+        note: "Soft, slow-dance energy—the kind of song that makes me want to pull you close and apologize in person."
+      },
+      {
+        num: "17",
+        title: "Nervous",
+        artist: "The Neighbourhood",
+        mood: "obsessed",
+        moodLabel: "Obsessed",
+        glow: "rgba(156, 32, 68, 0.42)",
+        note: "You still give me butterflies every single time, and honestly I hope that never fades."
+      },
+      {
+        num: "18",
+        title: "Buffalo 66",
+        artist: "Nessa Barrett",
+        mood: "late-night",
+        moodLabel: "Late Night",
+        glow: "rgba(132, 24, 58, 0.44)",
+        note: "Intense, devoted, us-against-the-world energy—exactly how I want to protect what we have."
+      },
+      {
+        num: "19",
+        title: "Tek It",
+        artist: "Cafuné",
+        mood: "devoted",
+        moodLabel: "Soft & Devoted",
+        glow: "rgba(196, 84, 102, 0.40)",
+        note: "The perfect closing track—I'm here, I'm staying, and I'm not going anywhere."
+      }
+    ];
+
+    let currentIndex = 0;
+    let isPlaying = false;
+    let currentFilter = "all";
+    let favorites = JSON.parse(localStorage.getItem("sanctuary_favs") || "[]");
+
+    // Create floating candlelight embers
+    const embersEl = document.getElementById("embers");
+    for (let i = 0; i < 24; i++) {
+      const dot = document.createElement("div");
+      dot.className = "ember";
+      const size = Math.random() * 4 + 2;
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.left = Math.random() * 100 + "vw";
+      dot.style.animationDuration = (Math.random() * 10 + 10) + "s";
+      dot.style.animationDelay = (Math.random() * 10) + "s";
+      embersEl.appendChild(dot);
+    }
+
+    // Rose-gold hearts burst
+    function spawnHearts(x, y, count = 20) {
+      const layer = document.getElementById("hearts-layer");
+      const symbols = ["♥", "♡", "✦", "♥"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "burst-heart";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.fontSize = (Math.random() * 14 + 12) + "px";
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = Math.random() * 160 + 70;
+        el.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+        el.style.setProperty("--ty", (Math.sin(angle) * dist - 60) + "px");
+        el.style.setProperty("--rot", (Math.random() * 90 - 45) + "deg");
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1950);
+      }
+    }
+
+    // Lock Screen Logic
+    const lockScreen = document.getElementById("lock-screen");
+    const passForm = document.getElementById("pass-form");
+    const passInput = document.getElementById("pass-input");
+    const lockError = document.getElementById("lock-error");
+    const relockBtn = document.getElementById("relock-btn");
+
+    passForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = passInput.value.trim().toLowerCase();
+      if (val === PASSCODE.toLowerCase()) {
+        lockError.textContent = "";
+        lockScreen.classList.add("unlocked");
+        spawnHearts(window.innerWidth / 2, window.innerHeight / 2, 28);
+      } else {
+        lockError.textContent = "Not quite — try the exact name of your playlist (<3)";
+        passInput.classList.remove("shake");
+        void passInput.offsetWidth;
+        passInput.classList.add("shake");
+      }
+    });
+
+    relockBtn.addEventListener("click", () => {
+      passInput.value = "";
+      lockError.textContent = "";
+      lockScreen.classList.remove("unlocked");
+      setTimeout(() => passInput.focus(), 300);
+    });
+
+    // Wax-Sealed Letter Logic
+    const envelopeClosed = document.getElementById("envelope-closed");
+    const letterOpen = document.getElementById("letter-open");
+    const btnMad = document.getElementById("btn-mad");
+    const btnForgive = document.getElementById("btn-forgive");
+    const responseNote = document.getElementById("response-note");
+
+    envelopeClosed.addEventListener("click", (e) => {
+      envelopeClosed.style.display = "none";
+      letterOpen.classList.add("visible");
+      spawnHearts(e.clientX || window.innerWidth / 2, e.clientY || 260, 14);
+    });
+
+    btnMad.addEventListener("click", () => {
+      responseNote.textContent = "Completely fair. Take all the time you need—I'll earn back every bit of your trust, starting right now.";
+      responseNote.classList.add("visible");
+      setPlaying(true);
+      document.getElementById("player-section").scrollIntoView({ behavior: "smooth" });
+    });
+
+    btnForgive.addEventListener("click", (e) => {
+      responseNote.textContent = "I'm right here. Never letting anyone near what's ours again—thank you for giving me a chance to make it right <3";
+      responseNote.classList.add("visible");
+      spawnHearts(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 34);
+    });
+
+    // Flip Cards
+    document.querySelectorAll(".flip-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("flipped");
+      });
+    });
+
+    // Player & Tracklist
+    const turntable = document.getElementById("turntable");
+    const vinylDisc = document.getElementById("vinyl-disc");
+    const vinylNum = document.getElementById("vinyl-num");
+    const trackCounter = document.getElementById("track-counter");
+    const currentTitle = document.getElementById("current-title");
+    const currentArtist = document.getElementById("current-artist");
+    const currentDedication = document.getElementById("current-dedication");
+    const spotifyLink = document.getElementById("spotify-link");
+    const youtubeLink = document.getElementById("youtube-link");
+    const playBtn = document.getElementById("play-btn");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const favBtn = document.getElementById("fav-btn");
+    const favIcon = document.getElementById("fav-icon");
+    const favText = document.getElementById("fav-text");
+    const trackListEl = document.getElementById("track-list");
+
+    function updateFavButton() {
+      const isFav = favorites.includes(currentIndex);
+      favBtn.classList.toggle("active", isFav);
+      favIcon.innerHTML = isFav ? "&#9829;" : "&#9825;";
+      favText.textContent = isFav ? "Favorited together" : "Favorite this together";
+    }
+
+    function loadTrack(index, autoPlay = false) {
+      currentIndex = (index + tracks.length) % tracks.length;
+      const t = tracks[currentIndex];
+      vinylNum.textContent = t.num;
+      trackCounter.textContent = `TRACK ${t.num} OF 19`;
+      currentTitle.textContent = t.title;
+      currentArtist.textContent = t.artist;
+      currentDedication.textContent = `"${t.note}"`;
+
+      const query = encodeURIComponent(`${t.title} ${t.artist}`);
+      spotifyLink.href = `https://open.spotify.com/search/${query}`;
+      youtubeLink.href = `https://www.youtube.com/results?search_query=${query}`;
+
+      document.documentElement.style.setProperty("--mood-glow", t.glow);
+      updateFavButton();
+      renderTracks();
+
+      if (autoPlay) {
+        setPlaying(true);
+      }
+    }
+
+    function setPlaying(state) {
+      isPlaying = state;
+      vinylDisc.classList.toggle("playing", isPlaying);
+      turntable.classList.toggle("playing", isPlaying);
+      playBtn.innerHTML = isPlaying ? "&#10074;&#10074;" : "&#9654;";
+    }
+
+    playBtn.addEventListener("click", () => setPlaying(!isPlaying));
+    prevBtn.addEventListener("click", () => loadTrack(currentIndex - 1, true));
+    nextBtn.addEventListener("click", () => loadTrack(currentIndex + 1, true));
+
+    favBtn.addEventListener("click", (e) => {
+      if (favorites.includes(currentIndex)) {
+        favorites = favorites.filter((i) => i !== currentIndex);
+      } else {
+        favorites.push(currentIndex);
+        spawnHearts(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 14);
+      }
+      localStorage.setItem("sanctuary_favs", JSON.stringify(favorites));
+      updateFavButton();
+      renderTracks();
+    });
+
+    function renderTracks() {
+      trackListEl.innerHTML = "";
+      tracks.forEach((t, idx) => {
+        if (currentFilter !== "all" && t.mood !== currentFilter) return;
+        const row = document.createElement("div");
+        row.className = "track-row" + (idx === currentIndex ? " active" : "");
+        const isFav = favorites.includes(idx);
+
+        row.innerHTML = `
+          <div class="track-num">${idx === currentIndex && isPlaying ? "♪" : t.num}</div>
+          <div class="track-info">
+            <div class="track-name">${t.title}</div>
+            <div class="track-artist">${t.artist}</div>
+            <div class="track-note">${t.note}</div>
+          </div>
+          <div class="track-right">
+            <span class="mood-tag">${t.moodLabel}</span>
+            <span class="row-heart ${isFav ? "show" : ""}">&#9829;</span>
+          </div>
+        `;
+
+        row.addEventListener("click", () => {
+          loadTrack(idx, true);
+          document.getElementById("player-section").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        trackListEl.appendChild(row);
+      });
+    }
+
+    // Filter Pills
+    document.querySelectorAll(".pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentFilter = pill.dataset.filter;
+        renderTracks();
+      });
+    });
+
+    // Warm Candlelight Ambience Synth (Web Audio API — Safari friendly)
+    const ambienceBtn = document.getElementById("ambience-btn");
+    const ambienceLabel = document.getElementById("ambience-label");
+    let audioCtx = null;
+    let ambienceActive = false;
+    let masterGain = null;
+    let oscNodes = [];
+    let chordInterval = null;
+
+    const chords = [
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [146.83, 220.00, 261.63, 329.63], // Dm9
+      [196.00, 246.94, 293.66, 369.99], // Gmaj7
+      [164.81, 196.00, 246.94, 293.66]  // Em7
+    ];
+    let chordStep = 0;
+
+    function startAmbience() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      masterGain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 1.8);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(620, audioCtx.currentTime);
+
+      masterGain.connect(filter);
+      filter.connect(audioCtx.destination);
+
+      oscNodes = chords[0].map((freq) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.connect(masterGain);
+        osc.start();
+        return osc;
+      });
+
+      chordInterval = setInterval(() => {
+        chordStep = (chordStep + 1) % chords.length;
+        const nextChord = chords[chordStep];
+        oscNodes.forEach((osc, i) => {
+          osc.frequency.exponentialRampToValueAtTime(nextChord[i], audioCtx.currentTime + 2.2);
+        });
+      }, 4800);
+
+      ambienceActive = true;
+      ambienceBtn.classList.add("active");
+      ambienceLabel.textContent = "Candlelight Ambience: On";
+    }
+
+    function stopAmbience() {
+      clearInterval(chordInterval);
+      if (masterGain && audioCtx) {
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+        setTimeout(() => {
+          oscNodes.forEach((osc) => {
+            try { osc.stop(); } catch (e) {}
+          });
+          oscNodes = [];
+        }, 650);
+      }
+      ambienceActive = false;
+      ambienceBtn.classList.remove("active");
+      ambienceLabel.textContent = "Candlelight Ambience: Off";
+    }
+
+    ambienceBtn.addEventListener("click", () => {
+      if (ambienceActive) {
+        stopAmbience();
+      } else {
+        startAmbience();
+      }
+    });
+
+    // Init
+    loadTrack(0, false);
+  </script>
+</body>
+</html>
