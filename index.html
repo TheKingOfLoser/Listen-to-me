@@ -394,7 +394,7 @@
       margin-top: 4px;
     }
 
-    /* Vinyl Player Section */
+    /* Vinyl + Full Song Player Section */
     .player-section {
       margin: 20px 0 64px;
     }
@@ -710,26 +710,26 @@
       font-size: 18px;
     }
 
-    .loop-toggle {
-      padding: 10px 15px;
+    .full-song-toggle {
+      padding: 11px 16px;
       border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-muted);
-      font-size: 12.5px;
+      border: 1px solid var(--border-glow);
+      background: rgba(200, 45, 86, 0.18);
+      color: var(--champagne);
+      font-size: 13px;
+      font-weight: 500;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       transition: all 0.22s ease;
     }
 
-    .loop-toggle:hover,
-    .loop-toggle.active {
+    .full-song-toggle:hover,
+    .full-song-toggle.open {
+      background: linear-gradient(135deg, rgba(200, 45, 86, 0.42), rgba(143, 29, 59, 0.42));
       border-color: var(--rose-gold);
-      background: rgba(200, 45, 86, 0.22);
-      color: var(--champagne);
     }
 
     .stream-links {
@@ -764,6 +764,46 @@
       background: rgba(255, 78, 98, 0.14);
       border: 1px solid rgba(255, 78, 98, 0.34);
       color: #ff9ca8;
+    }
+
+    /* Embedded Full Song Drawer */
+    .yt-drawer {
+      display: none;
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-soft);
+      animation: fadeUp 0.4s ease;
+    }
+
+    .yt-drawer.open {
+      display: block;
+    }
+
+    .yt-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--rose-gold);
+    }
+
+    .yt-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border-soft);
+    }
+
+    .yt-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     /* Tracklist */
@@ -1260,7 +1300,7 @@
 <body>
   <div class="embers" id="embers"></div>
   <div id="hearts-layer"></div>
-  <audio id="audio-player" playsinline preload="metadata"></audio>
+  <audio id="audio-player" playsinline preload="none"></audio>
 
   <!-- Private Lock Screen -->
   <div id="lock-screen">
@@ -1333,7 +1373,7 @@
       <div class="section-head">
         <span>Turn Up Your Volume</span>
         <h2>7 Songs That Sound Like You</h2>
-        <p>Press &#9654; to drop the needle—completely ad-free right on the page</p>
+        <p>Press &#9654; for an instant vinyl preview, or tap "Play Full Song Here" to listen to the whole track inside the page</p>
       </div>
 
       <div class="player-card">
@@ -1367,14 +1407,14 @@
             <div class="current-artist" id="current-artist">Shawn Mendes</div>
             <div class="dedication-box" id="current-dedication"></div>
 
-            <!-- Audio Progress Bar -->
+            <!-- Instant Vinyl Preview Progress -->
             <div class="audio-bar-wrap">
               <div class="progress-track" id="progress-track">
                 <div class="progress-fill" id="progress-fill"></div>
               </div>
               <div class="audio-meta-row">
                 <span id="time-elapsed">0:00</span>
-                <span class="audio-status" id="audio-status">Press &#9654; to listen</span>
+                <span class="audio-status" id="audio-status">Press &#9654; for quick preview</span>
                 <span id="time-duration">0:30</span>
               </div>
             </div>
@@ -1383,20 +1423,37 @@
               <button class="ctrl-btn" id="prev-btn" aria-label="Previous">&#9198;</button>
               <button class="ctrl-btn ctrl-play" id="play-btn" aria-label="Play or Pause">&#9654;</button>
               <button class="ctrl-btn" id="next-btn" aria-label="Next">&#9197;</button>
-              <button class="loop-toggle" id="loop-btn">
-                <span>&#128257;</span>
-                <span id="loop-label">Repeat: Off</span>
+              <button class="full-song-toggle" id="full-song-btn">
+                <span>&#127925;</span>
+                <span id="full-song-label">Play Full Song Here</span>
               </button>
             </div>
 
             <div class="stream-links">
               <a href="#" target="_blank" rel="noopener noreferrer" class="stream-btn stream-spotify" id="spotify-link">
-                &#9679; Full Song on Spotify
+                &#9679; Open in Spotify
               </a>
               <a href="#" target="_blank" rel="noopener noreferrer" class="stream-btn stream-youtube" id="youtube-link">
-                &#9654; Full Song on YouTube
+                &#9654; Open in YouTube
               </a>
             </div>
+          </div>
+        </div>
+
+        <!-- Embedded Full Song YouTube Drawer -->
+        <div class="yt-drawer" id="yt-drawer">
+          <div class="yt-drawer-head">
+            <span id="yt-now-label">Full Track Player</span>
+            <button class="btn-ghost" id="yt-close-btn" style="padding:5px 12px;font-size:11.5px;">Hide Player</button>
+          </div>
+          <div class="yt-frame-wrap">
+            <iframe
+              id="yt-iframe"
+              title="Full song player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
           </div>
         </div>
       </div>
@@ -1463,7 +1520,6 @@
       {
         id: "t1",
         num: "01",
-        localFile: "1.mp3",
         title: "Treat You Better",
         artist: "Shawn Mendes",
         search: "Treat You Better Shawn Mendes",
@@ -1475,7 +1531,6 @@
       {
         id: "t2",
         num: "02",
-        localFile: "2.mp3",
         title: "I Wanna Be Yours",
         artist: "Arctic Monkeys",
         search: "I Wanna Be Yours Arctic Monkeys",
@@ -1487,7 +1542,6 @@
       {
         id: "t3",
         num: "03",
-        localFile: "3.mp3",
         title: "There's Nothing Holdin' Me Back",
         artist: "Shawn Mendes",
         search: "There's Nothing Holdin' Me Back Shawn Mendes",
@@ -1499,7 +1553,6 @@
       {
         id: "t4",
         num: "04",
-        localFile: "4.mp3",
         title: "taking over me",
         artist: "whatsaheart",
         search: "taking over me whatsaheart",
@@ -1511,7 +1564,6 @@
       {
         id: "t5",
         num: "05",
-        localFile: "5.mp3",
         title: "Love Me Not",
         artist: "Ravyn Lenae",
         search: "Love Me Not Ravyn Lenae",
@@ -1523,7 +1575,6 @@
       {
         id: "t6",
         num: "06",
-        localFile: "6.mp3",
         title: "Perfume",
         artist: "Thomas LaRosa",
         search: "Perfume Thomas LaRosa",
@@ -1535,7 +1586,6 @@
       {
         id: "t7",
         num: "07",
-        localFile: "7.mp3",
         title: "Raindance",
         artist: "Dave ft. Tems",
         search: "Raindance Dave Tems",
@@ -1736,6 +1786,7 @@
 
     relockBtn.addEventListener("click", () => {
       pauseAudio();
+      closeFullPlayer();
       passInput.value = "";
       lockError.textContent = "";
       lockScreen.classList.remove("unlocked");
@@ -1744,11 +1795,9 @@
     // Music Player State & DOM
     let currentIndex = 0;
     let isPlaying = false;
-    let isLooping = false;
-    let currentTrackMode = "preview";
+    let fullPlayerOpen = false;
     let favorites = JSON.parse(localStorage.getItem("our_songs_favs_v1") || "[]");
     const previewCache = {};
-    const localFileCache = {};
 
     const audio = document.getElementById("audio-player");
     const turntable = document.getElementById("turntable");
@@ -1764,8 +1813,6 @@
     const playBtn = document.getElementById("play-btn");
     const prevBtn = document.getElementById("prev-btn");
     const nextBtn = document.getElementById("next-btn");
-    const loopBtn = document.getElementById("loop-btn");
-    const loopLabel = document.getElementById("loop-label");
     const favBtn = document.getElementById("fav-btn");
     const favIcon = document.getElementById("fav-icon");
     const favText = document.getElementById("fav-text");
@@ -1776,20 +1823,14 @@
     const timeDuration = document.getElementById("time-duration");
     const audioStatus = document.getElementById("audio-status");
 
-    // Check if full MP3 has been uploaded to the repo
-    async function checkLocalFile(path) {
-      if (localFileCache[path] !== undefined) return localFileCache[path];
-      try {
-        const res = await fetch(path, { method: "HEAD" });
-        localFileCache[path] = res.ok;
-        return res.ok;
-      } catch (e) {
-        localFileCache[path] = false;
-        return false;
-      }
-    }
+    const fullSongBtn = document.getElementById("full-song-btn");
+    const fullSongLabel = document.getElementById("full-song-label");
+    const ytDrawer = document.getElementById("yt-drawer");
+    const ytIframe = document.getElementById("yt-iframe");
+    const ytNowLabel = document.getElementById("yt-now-label");
+    const ytCloseBtn = document.getElementById("yt-close-btn");
 
-    // Fetch iTunes 30s ad-free preview + album cover art
+    // Fetch iTunes 30s audio preview + cover art
     function fetchItunesJSONP(term) {
       return new Promise((resolve) => {
         const cbName = "itCb_" + Math.random().toString(36).slice(2);
@@ -1861,6 +1902,32 @@
       setVisualPlaying(false);
     }
 
+    function openFullPlayer(autoStart = false) {
+      const t = tracks[currentIndex];
+      pauseAudio();
+      fullPlayerOpen = true;
+      ytDrawer.classList.add("open");
+      fullSongBtn.classList.add("open");
+      fullSongLabel.textContent = "Hide Full Song Player";
+      ytNowLabel.textContent = `Full Song: ${t.title} — ${t.artist}`;
+      ytIframe.src = `https://www.youtube.com/embed/${t.ytId}?rel=0${autoStart ? "&autoplay=1" : ""}`;
+    }
+
+    function closeFullPlayer() {
+      fullPlayerOpen = false;
+      ytDrawer.classList.remove("open");
+      fullSongBtn.classList.remove("open");
+      fullSongLabel.textContent = "Play Full Song Here";
+      ytIframe.src = "";
+    }
+
+    fullSongBtn.addEventListener("click", () => {
+      if (fullPlayerOpen) closeFullPlayer();
+      else openFullPlayer(true);
+    });
+
+    ytCloseBtn.addEventListener("click", closeFullPlayer);
+
     function updateFavButton() {
       const t = tracks[currentIndex];
       const isFav = favorites.includes(t.id);
@@ -1869,16 +1936,9 @@
       favText.textContent = isFav ? "Saved Favorite" : "Save Favorite";
     }
 
-    loopBtn.addEventListener("click", () => {
-      isLooping = !isLooping;
-      audio.loop = isLooping;
-      loopBtn.classList.toggle("active", isLooping);
-      loopLabel.textContent = isLooping ? "Repeat: On" : "Repeat: Off";
-    });
-
     let loadSeq = 0;
 
-    async function loadTrack(index, autoPlay = false) {
+    async function loadTrack(index, autoPlayPreview = false) {
       currentIndex = (index + tracks.length) % tracks.length;
       const t = tracks[currentIndex];
       const seq = ++loadSeq;
@@ -1887,7 +1947,7 @@
       audio.currentTime = 0;
       progressFill.style.width = "0%";
       timeElapsed.textContent = "0:00";
-      timeDuration.textContent = "--:--";
+      timeDuration.textContent = "0:30";
 
       vinylNum.textContent = t.num;
       trackCounter.textContent = `TRACK ${t.num} OF ${String(tracks.length).padStart(2, "0")}`;
@@ -1903,75 +1963,72 @@
       vinylArt.classList.remove("loaded");
       vinylArt.removeAttribute("src");
       updateFavButton();
+
+      if (fullPlayerOpen) {
+        openFullPlayer(true);
+      }
+
       setVisualPlaying(false);
-      audioStatus.textContent = "Loading song...";
+      audioStatus.textContent = "Loading preview...";
 
-      const [hasLocalMp3, previewData] = await Promise.all([
-        checkLocalFile(t.localFile),
-        fetchPreviewData(t)
-      ]);
-
+      const data = await fetchPreviewData(t);
       if (seq !== loadSeq) return;
 
-      if (previewData && previewData.artwork) {
-        vinylArt.src = previewData.artwork;
+      if (data && data.artwork) {
+        vinylArt.src = data.artwork;
         vinylArt.onload = () => vinylArt.classList.add("loaded");
       }
 
-      if (hasLocalMp3) {
-        currentTrackMode = "full";
-        audio.src = t.localFile;
-        audioStatus.textContent = "Full track ready (ad-free)";
-      } else if (previewData && previewData.previewUrl) {
-        currentTrackMode = "preview";
-        audio.src = previewData.previewUrl;
-        timeDuration.textContent = "0:30";
-        audioStatus.textContent = "Ad-free preview ready";
+      if (data && data.previewUrl) {
+        audio.src = data.previewUrl;
+        audioStatus.textContent = "30s preview ready";
+        if (autoPlayPreview && !fullPlayerOpen) {
+          audio.play().then(() => {
+            setVisualPlaying(true);
+            audioStatus.textContent = "Playing 30s preview";
+          }).catch(() => {
+            setVisualPlaying(false);
+            audioStatus.textContent = "Tap ▶ to play preview";
+          });
+        }
       } else {
-        currentTrackMode = "none";
         audio.removeAttribute("src");
-        audioStatus.textContent = "Use Spotify or YouTube link below";
-        return;
-      }
-
-      if (autoPlay) {
-        audio.play().then(() => {
-          setVisualPlaying(true);
-          audioStatus.textContent = currentTrackMode === "full" ? "Playing full track" : "Playing ad-free preview";
-        }).catch(() => {
-          setVisualPlaying(false);
-          audioStatus.textContent = "Tap ▶ to start song";
-        });
+        audioStatus.textContent = "Tap 'Play Full Song Here' to listen";
       }
     }
 
     playBtn.addEventListener("click", async () => {
+      if (fullPlayerOpen) closeFullPlayer();
+      const t = tracks[currentIndex];
       if (isPlaying) {
         pauseAudio();
         audioStatus.textContent = "Paused";
         return;
       }
-
       if (audio.src) {
         audio.play().then(() => {
           setVisualPlaying(true);
-          audioStatus.textContent = currentTrackMode === "full" ? "Playing full track" : "Playing ad-free preview";
+          audioStatus.textContent = "Playing 30s preview";
         }).catch(() => {
           audioStatus.textContent = "Tap ▶ again to allow audio";
         });
       } else {
-        loadTrack(currentIndex, true);
+        audioStatus.textContent = "Loading preview...";
+        const data = await fetchPreviewData(t);
+        if (data && data.previewUrl) {
+          audio.src = data.previewUrl;
+          audio.play().then(() => {
+            setVisualPlaying(true);
+            audioStatus.textContent = "Playing 30s preview";
+          }).catch(() => {});
+        } else {
+          openFullPlayer(true);
+        }
       }
     });
 
-    prevBtn.addEventListener("click", () => loadTrack(currentIndex - 1, true));
-    nextBtn.addEventListener("click", () => loadTrack(currentIndex + 1, true));
-
-    audio.addEventListener("loadedmetadata", () => {
-      if (audio.duration) {
-        timeDuration.textContent = formatTime(audio.duration);
-      }
-    });
+    prevBtn.addEventListener("click", () => loadTrack(currentIndex - 1, !fullPlayerOpen));
+    nextBtn.addEventListener("click", () => loadTrack(currentIndex + 1, !fullPlayerOpen));
 
     audio.addEventListener("timeupdate", () => {
       if (!audio.duration) return;
@@ -1981,9 +2038,7 @@
     });
 
     audio.addEventListener("ended", () => {
-      if (!isLooping) {
-        loadTrack(currentIndex + 1, true);
-      }
+      loadTrack(currentIndex + 1, true);
     });
 
     progressTrack.addEventListener("click", (e) => {
@@ -2025,7 +2080,7 @@
           </div>
         `;
         row.addEventListener("click", () => {
-          loadTrack(idx, true);
+          loadTrack(idx, !fullPlayerOpen);
           document.getElementById("songs").scrollIntoView({ behavior: "smooth", block: "start" });
         });
         trackListEl.appendChild(row);
